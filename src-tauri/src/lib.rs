@@ -68,20 +68,22 @@ fn parse_html_page(resp: &str) -> Vec<Order> {
         let date_text = item.select(&Selector::parse(".tc-date-time, .tc-date").unwrap())
             .next().map(|e| e.text().collect::<String>()).unwrap_or_default();
             
+        let desc_block = item.select(&Selector::parse(".tc-desc").unwrap()).next();
         let desc = desc_block.as_ref().map(|e| e.text().collect::<String>()).unwrap_or_default();
-        let game = if let Some(idx) = desc.find(',') {
+        let game = if let Some(_idx) = desc.find(',') {
             let parts: Vec<&str> = desc.splitn(2, ',').collect();
             (parts[0].trim().to_string(), parts[1].trim().to_string())
         } else {
             (desc.trim().to_string(), desc.trim().to_string())
         };
 
+        let game_name = game.0.clone();
         orders.push(Order {
             order_id,
             created_at: parse_date(&date_text),
             game: game.0,
             category: game.1,
-            title: desc.replace(&format!("{},", game.0), "").trim().to_string(),
+            title: desc.replace(&format!("{},", game_name), "").trim().to_string(),
             buyer: item.select(&Selector::parse(".media-user-name").unwrap())
                 .next().map(|e| e.text().collect::<String>().trim().to_string()).unwrap_or_default(),
             status: normalized_status.to_string(),
