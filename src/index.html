@@ -19,6 +19,32 @@
 </head>
 <body>
   <div id="app" class="app" data-mode="demo">
+    <nav style="display:flex; gap:10px; padding:10px; background:#13151A; position:sticky; top:0; z-index:1000;">
+        <button onclick="showTab('market')">Маркет</button>
+        <button onclick="showTab('analytics')">Аналитика</button>
+        <button onclick="showTab('settings')">Настройки</button>
+    </nav>
+    <div id="market" class="tab">
+        <webview id="funpay-view" src="https://funpay.com" style="width:100%; height:90vh; border:none;"></webview>
+      <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
+    <div id="analytics" class="tab" style="display:none;">
     <!-- ================= Боковая навигация ================= -->
     <aside class="sidebar" aria-label="Основная навигация">
       <a class="brand" href="#dashboard" aria-label="FunPay Analytics">
@@ -51,11 +77,62 @@
           <div class="sync-mini__row">
             <span class="spinner" aria-hidden="true"></span>
             <span id="sync-mini-text">Синхронизация…</span>
-          </div>
-          <div class="progress progress--sm"><div class="progress__bar progress__bar--indeterminate" id="sync-mini-bar"></div></div>
-        </div>
-        <span class="sidebar__note">Данные: FunPay · <span id="sidebar-mode">демо</span></span>
+            <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
       </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
+          <div class="progress progress--sm"><div class="progress__bar progress__bar--indeterminate" id="sync-mini-bar"></div></div>
+          <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
+        <span class="sidebar__note">Данные: FunPay · <span id="sidebar-mode">демо</span></span>
+        <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
     </aside>
 
     <!-- ================= Основная область ================= -->
@@ -64,7 +141,24 @@
         <div class="topbar__title">
           <h1 id="page-title">Дашборд</h1>
           <p id="page-subtitle" class="muted">Аналитика продаж за выбранный период</p>
-        </div>
+          <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
 
         <div class="topbar__controls">
           <!-- Режим данных -->
@@ -75,7 +169,24 @@
             <button type="button" class="segmented__btn" data-demo="true" aria-pressed="true">
               <span class="dot dot--demo" aria-hidden="true"></span>Демо
             </button>
-          </div>
+            <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
 
           <!-- Период -->
           <div class="segmented segmented--period" id="period-switch" role="group" aria-label="Период">
@@ -83,7 +194,24 @@
             <button type="button" class="segmented__btn" data-period="90d" aria-pressed="false">90 дней</button>
             <button type="button" class="segmented__btn" data-period="365d" aria-pressed="false">Год</button>
             <button type="button" class="segmented__btn is-active" data-period="all" aria-pressed="true">Всё время</button>
-          </div>
+            <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
 
           <!-- Синхронизация -->
           <div class="sync" id="sync">
@@ -103,9 +231,60 @@
                 <span class="menu__title">Полная выгрузка</span>
                 <span class="menu__hint">Вся история продаж с первой до последней страницы</span>
               </button>
-            </div>
-          </div>
-        </div>
+              <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
+            <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
+          <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
       </header>
 
       <!-- Вкладки для Telegram Mini App (сайдбар там скрыт) -->
@@ -118,7 +297,24 @@
           <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.4 5.5 6 .6-4.5 4 1.3 5.9L12 16l-5.2 3 1.3-5.9-4.5-4 6-.6L12 3z"/></svg>
           Итоги года
         </button>
+        <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
       </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
 
       <!-- Прогресс синхронизации -->
       <section class="sync-panel" id="sync-panel" hidden aria-live="polite">
@@ -126,16 +322,67 @@
           <div class="sync-panel__title">
             <span class="spinner" id="sync-spinner" aria-hidden="true"></span>
             <strong id="sync-title">Синхронизация…</strong>
-          </div>
+            <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
           <div class="sync-panel__stats" id="sync-stats"></div>
           <button type="button" class="icon-btn" id="sync-close" aria-label="Скрыть панель">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
           </button>
-        </div>
+          <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
         <div class="progress"><div class="progress__bar" id="sync-bar" style="width:0%"></div></div>
         <div class="sync-panel__bottom">
           <div class="sync-log" id="sync-log" aria-label="Журнал синхронизации"></div>
-        </div>
+          <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
       </section>
 
       <!-- ================= Вкладка 1: Дашборд ================= -->
@@ -165,7 +412,24 @@
             <div class="kpi__foot">
               <div class="minibar" aria-hidden="true"><div class="minibar__fill" data-kpi="refund_bar" style="width:0%"></div></div>
               <span class="muted">Доля от всех сделок периода</span>
-            </div>
+              <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
           </article>
         </section>
 
@@ -175,16 +439,67 @@
               <div>
                 <h2 class="card__title">Выручка и заказы по месяцам</h2>
                 <p class="card__sub muted">Столбцы — выручка (₽), линия — количество заказов</p>
-              </div>
+                <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
               <div class="legend" aria-hidden="true">
                 <span class="legend__item"><i class="legend__swatch legend__swatch--blue"></i>Выручка</span>
                 <span class="legend__item"><i class="legend__swatch legend__swatch--violet"></i>Заказы</span>
-              </div>
+                <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
             </header>
             <div class="chart-wrap chart-wrap--tall">
               <canvas id="chart-monthly" aria-label="График выручки и заказов по месяцам" role="img"></canvas>
               <div class="chart-empty" id="chart-monthly-empty" hidden>Нет данных за выбранный период</div>
-            </div>
+              <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
           </article>
 
           <article class="card card--donut">
@@ -192,7 +507,24 @@
               <div>
                 <h2 class="card__title">Доход по играм</h2>
                 <p class="card__sub muted">Распределение выручки</p>
-              </div>
+                <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
             </header>
             <div class="donut-layout">
               <div class="chart-wrap chart-wrap--donut">
@@ -200,11 +532,62 @@
                 <div class="donut-center" aria-hidden="true">
                   <span class="donut-center__label">Всего</span>
                   <strong class="donut-center__value" id="donut-total">—</strong>
-                </div>
+                  <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
                 <div class="chart-empty" id="chart-games-empty" hidden>Нет данных</div>
-              </div>
+                <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
               <ol class="ranking" id="game-ranking" aria-label="Рейтинг игр по выручке"></ol>
-            </div>
+              <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
           </article>
         </section>
 
@@ -213,7 +596,24 @@
             <div>
               <h2 class="card__title">Топ-10 самых доходных позиций</h2>
               <p class="card__sub muted">Отсортировано по выручке · всего <span id="top-lots-count">0</span> позиций</p>
-            </div>
+              <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
             <div class="card__tools">
               <label class="search">
                 <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -223,8 +623,42 @@
                 <button type="button" class="sort__btn is-active" data-sort="revenue" aria-pressed="true">По выручке</button>
                 <button type="button" class="sort__btn" data-sort="sales" aria-pressed="false">По продажам</button>
                 <button type="button" class="sort__btn" data-sort="title" aria-pressed="false">По названию</button>
-              </div>
-            </div>
+                <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
+              <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
           </header>
 
           <div class="table-wrap">
@@ -242,7 +676,24 @@
                 <tr><td colspan="5" class="table-empty">Загрузка…</td></tr>
               </tbody>
             </table>
-          </div>
+            <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
         </section>
       </main>
 
@@ -252,12 +703,46 @@
           <div class="wrapped-bar__left">
             <label for="wrapped-year" class="muted">Год:</label>
             <select id="wrapped-year" class="select" aria-label="Год для итогов"></select>
-          </div>
+            <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
           <button type="button" class="btn btn--ghost" id="wrapped-hide-btn" aria-pressed="false">
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/><path class="eye-slash" d="M4 4l16 16" stroke-width="2.2"/></svg>
             <span id="wrapped-hide-text">Скрыть суммы (режим стримера)</span>
           </button>
-        </div>
+          <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
 
         <div class="wrapped" id="wrapped">
           <div class="wrapped__hero">
@@ -265,12 +750,46 @@
             <div class="wrapped__hero-top">
               <span class="wrapped__badge" id="wrapped-badge">FunPay Wrapped 2026</span>
               <span class="wrapped__nick" id="wrapped-nick" hidden></span>
-            </div>
+              <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
             <p class="wrapped__pre">Твой главный заработок за год</p>
             <div class="wrapped__hero-value money" data-wrap="revenue">—</div>
             <p class="wrapped__hero-sub" id="wrapped-revenue-sub">—</p>
             <div class="wrapped__hero-meta" id="wrapped-hero-meta"></div>
-          </div>
+            <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
 
           <div class="wrapped__grid" id="wrapped-grid">
             <article class="wcard wcard--gold">
@@ -314,7 +833,24 @@
                   <circle id="wrapped-ring" cx="40" cy="40" r="32" fill="none" stroke="#10B981" stroke-width="8" stroke-linecap="round" stroke-dasharray="201.06" stroke-dashoffset="201.06" transform="rotate(-90 40 40)"/>
                 </svg>
                 <span id="wrapped-ring-text">0%</span>
-              </div>
+                <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
               <p class="wcard__sub" data-wrap="success_sub">—</p>
             </article>
 
@@ -325,7 +861,24 @@
               <p class="wcard__sub" data-wrap="top_category_sub">—</p>
               <div class="wcard__icon" aria-hidden="true">🎮</div>
             </article>
-          </div>
+            <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
 
           <div class="wrapped__footer">
             <span class="muted">Сформировано в FunPay Analytics · <span id="wrapped-generated">—</span></span>
@@ -333,15 +886,66 @@
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 8l5-4 5 4"/><path d="M4 15v4a1 1 0 001 1h14a1 1 0 001-1v-4"/></svg>
               Поделиться
             </button>
-          </div>
-        </div>
+            <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
+          <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
       </section>
 
       <footer class="footer">
         <span class="muted">FunPay Analytics · <span id="footer-updated">—</span></span>
         <button type="button" class="link-btn" id="refresh-btn">Обновить данные</button>
       </footer>
-    </div>
+      <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
   </div>
 
   <!-- Глобальные оверлеи -->
@@ -354,8 +958,42 @@
       <div class="overlay__actions">
         <button type="button" class="btn btn--primary" id="empty-sync-btn">Синхронизировать</button>
         <button type="button" class="btn btn--ghost" id="empty-demo-btn">Открыть демо-режим</button>
+        <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
       </div>
-    </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
+      <div id="settings" class="tab" style="display:none; padding: 20px;">
+        <h1>Настройки</h1>
+        <input type="text" id="goldenKey" placeholder="Введите golden_key" style="width:100%; padding: 10px;">
+        <button onclick="saveKey()" style="margin-top: 10px;">Сохранить ключ</button>
+      </div>
+    </div> <!-- Закрытие div #analytics -->
+    
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
+            document.getElementById(tabId).style.display = 'block';
+        }
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            // Здесь будем обращаться к Tauri Store
+            alert('Ключ сохранен: ' + key);
+        }
+    </script>
   </div>
 
   <div class="skeleton" id="global-loader" aria-hidden="true"></div>
