@@ -1012,13 +1012,18 @@
       const invoke = window.__TAURI__.core.invoke;
       const listen = window.__TAURI__.event.listen;
       
-      const unlisten = await listen('parse-progress', (event) => {
-        syncUI.title.textContent = event.payload;
-      });
+      let unlisten = null;
+      try {
+        unlisten = await listen('parse-progress', (event) => {
+          syncUI.title.textContent = event.payload;
+        });
+      } catch (e) {
+        console.warn("Failed to listen for parse-progress:", e);
+      }
 
       const orders = await invoke('parse_orders', { key, mode, stopId: null });
       localStorage.setItem("orders", JSON.stringify(orders));
-      unlisten();
+      if (unlisten) unlisten();
       
       finishSync({ state: "done", orders_saved: orders.length });
     } catch (err) {
