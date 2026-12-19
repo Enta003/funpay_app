@@ -317,8 +317,15 @@
             <button type="button" class="btn" id="market-refresh-btn">Обновить</button>
           </div>
         </header>
-        <div class="card" style="flex:1;">
-            <iframe src="https://funpay.com" style="width:100%;height:600px;border:none;"></iframe>
+        <div class="card" style="padding: 20px; display: flex; flex-direction: column; gap: 15px; align-items: center; text-align: center;">
+            <h3>Управление FunPay</h3>
+            <p class="muted">Используйте официальный интерфейс FunPay через встроенное окно</p>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 400px;">
+                <button type="button" class="btn" onclick="openInTauri('https://funpay.com')">Открыть FunPay</button>
+                <button type="button" class="btn" onclick="openInTauri('https://funpay.com/orders/buyer')">Мои заказы</button>
+                <button type="button" class="btn" onclick="openInTauri('https://funpay.com/lots/offer')">Мои лоты</button>
+                <button type="button" class="btn" onclick="openInTauri('https://funpay.com/account/balance')">Финансы</button>
+            </div>
         </div>
     </div>
 

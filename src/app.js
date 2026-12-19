@@ -1130,11 +1130,15 @@
     else loadAnalytics();
   });
 
-  // Глобальный перехват ошибок
-  window.onerror = function(message, source, lineno, colno, error) {
-    console.error("Global Error:", message, error);
-    toast(`Ошибка: ${message}`, "error", 8000);
-  };
+  function openInTauri(url) {
+    if (window.__TAURI__ && window.__TAURI__.webviewWindow) {
+        new window.__TAURI__.webviewWindow.WebviewWindow('funpay', { url: url }).show();
+    } else if (window.__TAURI__ && window.__TAURI__.opener) {
+        window.__TAURI__.opener.openUrl(url);
+    } else {
+        window.open(url, '_blank');
+    }
+}
   window.addEventListener("unhandledrejection", (event) => {
     console.error("Unhandled Rejection:", event.reason);
     toast(`Ошибка (Promise): ${event.reason}`, "error", 8000);
