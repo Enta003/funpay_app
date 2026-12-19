@@ -1,7 +1,0 @@
-cargo:rerun-if-changed=permissions
-cargo:PERMISSION_FILES_PATH=C:\Projects\funpay_app\src-tauri\target\debug\build\tauri-plugin-store/b96878a0b4876e2a\out\tauri-plugin-store-permission-files
-cargo:rerun-if-env-changed=REMOVE_UNUSED_COMMANDS
-cargo:GLOBAL_API_SCRIPT_PATH=\\?\C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\tauri-plugin-store-2.5.1\api-iife.js
-cargo:rustc-check-cfg=cfg(mobile)
-cargo:rustc-check-cfg=cfg(desktop)
-cargo:rustc-cfg=desktop
