@@ -3,6 +3,7 @@ use reqwest::Client;
 use scraper::{Html, Selector};
 use serde::{Deserialize, Serialize};
 use std::time::Duration;
+use chrono::Datelike;
 
 #[derive(Serialize, Deserialize, Clone, Debug)]
 pub struct Order {
@@ -90,7 +91,6 @@ fn parse_html_page(resp: &str) -> Vec<Order> {
 #[tauri::command]
 async fn parse_orders(app: AppHandle, key: String, _mode: String, _stop_id: Option<String>) -> Result<Vec<Order>, String> {
     use std::collections::HashSet;
-    use chrono::Datelike;
 
     let client = Client::builder()
         .user_agent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
