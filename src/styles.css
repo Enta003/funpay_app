@@ -1,6 +1,24 @@
 /* ==========================================================================
-   FunPay Analytics — современная тёмная тема (в духе обновлённого FunPay)
+   FunPay Analytics — современная тёмная тема
    ========================================================================== */
+
+.top-nav {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    background: #1e2128;
+    border-bottom: 1px solid #333;
+}
+.nav-btn {
+    padding: 8px 16px;
+    border: none;
+    background: #2d3139;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+}
+.nav-btn:hover { background: #3d424e; }
+.nav-btn.active { background: #3B82F6; }
 
 :root {
   --bg: #13151A;

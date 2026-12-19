@@ -1122,6 +1122,12 @@
   }
 
   async function boot() {
+    // Включение демо-режима по умолчанию при отсутствии сохраненных заказов
+    if (!localStorage.getItem('orders')) {
+        console.log("No orders found, enabling Demo Mode");
+        state.demo = true;
+    }
+
     initTelegram();
     initFromUrl();
     syncModeButtons();
