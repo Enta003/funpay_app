@@ -199,21 +199,86 @@
 
   async function loadAnalytics({ silent = false } = {}) {
     if (!silent) setLoading(true);
-    const params = new URLSearchParams({ demo: String(state.demo), period: state.period });
-    try {
-      const data = await apiGet(`/api/analytics?${params.toString()}`);
-      state.data = data;
-      state.lotsSort = { key: "revenue", dir: "desc" };
-      renderAllSafe();
-      const isEmpty = !data.summary || (!data.summary.total_orders && !state.demo);
-      $("#empty-overlay").hidden = !isEmpty;
-      if (!isEmpty) history.replaceState(null, "", buildUrl());
-    } catch (err) {
-      console.error(err);
-      toast(`Не удалось загрузить аналитику: ${err.message}`, "error", 6000);
-    } finally {
-      setLoading(false);
+    
+    // Получаем заказы из локального хранилища
+    let rawOrders = localStorage.getItem("orders");
+    let orders = [];
+    
+    if (state.demo || !rawOrders) {
+      // Генерируем демо-данные за 12 месяцев
+      orders = generateDemoOrders();
+    } else {
+      try {
+        orders = JSON.parse(rawOrders);
+      } catch (e) {
+        orders = generateDemoOrders();
+      }
     }
+
+    // JS-агрегатор: расчет статистики
+    const data = aggregateOrders(orders);
+    state.data = data;
+    state.lotsSort = { key: "revenue", dir: "desc" };
+    renderAllSafe();
+    
+    const isEmpty = !data.summary || (!data.summary.total_orders && !state.demo);
+    $("#empty-overlay").hidden = !isEmpty;
+    if (!isEmpty) history.replaceState(null, "", buildUrl());
+    
+    if (!silent) setLoading(false);
+  }
+
+  function generateDemoOrders() {
+    const orders = [];
+    const now = new Date();
+    for (let i = 0; i < 500; i++) {
+      const date = new Date(now.getTime() - Math.random() * 365 * 24 * 60 * 60 * 1000);
+      orders.push({
+        order_id: `DEMO-${i}`,
+        created_at: date.toISOString().slice(0, 19).replace('T', ' '),
+        game: ["Minecraft", "Steam", "Fortnite", "PlayStation"][Math.floor(Math.random() * 4)],
+        category: "Gold",
+        title: "Item " + i,
+        buyer: "User",
+        status: "Completed",
+        price: Math.random() * 1000 + 100
+      });
+    }
+    return orders;
+  }
+
+  function aggregateOrders(orders) {
+    const summary = { total_revenue: 0, completed_orders: 0, total_orders: orders.length, active_orders: 0, avg_check: 0, refunded_orders: 0, refund_rate: 0 };
+    const by_month = {};
+    const by_game = {};
+    const top_lots = [];
+
+    orders.forEach(o => {
+      const price = o.price || 0;
+      summary.total_revenue += price;
+      if (o.status === "Completed") summary.completed_orders++;
+      else summary.active_orders++;
+
+      const month = o.created_at.slice(0, 7);
+      if (!by_month[month]) by_month[month] = { month, revenue: 0, orders: 0 };
+      by_month[month].revenue += price;
+      by_month[month].orders++;
+
+      if (!by_game[o.game]) by_game[o.game] = { game: o.game, revenue: 0, sales: 0 };
+      by_game[o.game].revenue += price;
+      by_game[o.game].sales++;
+      
+      top_lots.push({ title: o.title, game: o.game, category: o.category, revenue: price, sales: 1 });
+    });
+
+    summary.avg_check = summary.total_orders > 0 ? summary.total_revenue / summary.total_orders : 0;
+    
+    return {
+      summary,
+      by_month: Object.values(by_month),
+      by_game: Object.values(by_game),
+      top_lots
+    };
   }
 
   function renderAllSafe() {
@@ -926,27 +991,38 @@
     closeMenu();
     if (state.syncing) return;
     haptic("light");
-    if (state.demo) {
-      toast("Синхронизация работает с реальной базой. Включите реальные данные, чтобы увидеть результат.", "warn", 4200);
+    
+    const key = localStorage.getItem("golden_key");
+    if (!key) {
+      toast("Сначала укажите Golden Key в настройках", "error");
+      return;
     }
+
     showSyncPanel(true);
     syncUI.panel.classList.remove("is-done", "is-error");
     syncUI.bar.classList.remove("is-done", "is-error");
-    syncUI.spinner.classList.remove("is-done", "is-error");
-    syncUI.bar.classList.remove("progress__bar--indeterminate");
-    syncUI.bar.style.width = "0%";
-    syncUI.title.textContent = mode === "full" ? "Полная выгрузка истории…" : "Быстрая догрузка новых заказов…";
-    syncUI.stats.innerHTML = `<span>0% · Сохранено: 0</span>`;
+    syncUI.bar.classList.add("progress__bar--indeterminate");
+    syncUI.bar.style.width = "100%";
+    syncUI.title.textContent = "Синхронизация через Tauri...";
+    syncUI.stats.innerHTML = "<span>Запуск...</span>";
     syncUI.log.textContent = "";
     setSyncBusy(true);
 
     try {
-      const res = await apiPost(`/api/sync?mode=${encodeURIComponent(mode)}`);
-      if (res.status === "already_running") toast("Синхронизация уже выполняется", "warn", 2800);
-      state.syncStartedAt = Date.now();
-      startSyncPolling();
+      const invoke = window.__TAURI__.core.invoke;
+      const listen = window.__TAURI__.event.listen;
+      
+      const unlisten = await listen('parse-progress', (event) => {
+        syncUI.title.textContent = event.payload;
+      });
+
+      const orders = await invoke('parse_orders', { key, mode, stopId: null });
+      localStorage.setItem("orders", JSON.stringify(orders));
+      unlisten();
+      
+      finishSync({ state: "done", orders_saved: orders.length });
     } catch (err) {
-      finishSync({ state: "error", error: err.message, log: [] });
+      finishSync({ state: "error", error: err });
     }
   }
 
