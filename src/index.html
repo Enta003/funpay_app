@@ -34,14 +34,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
     <div id="analytics" class="tab" style="display:none;">
@@ -85,14 +106,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
           <div class="progress progress--sm"><div class="progress__bar progress__bar--indeterminate" id="sync-mini-bar"></div></div>
@@ -104,14 +146,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
         <span class="sidebar__note">Данные: FunPay · <span id="sidebar-mode">демо</span></span>
@@ -123,14 +186,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
     </aside>
@@ -149,14 +233,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
 
@@ -177,14 +282,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
 
@@ -202,14 +328,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
 
@@ -239,14 +386,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
             <div id="settings" class="tab" style="display:none; padding: 20px;">
@@ -257,14 +425,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
           <div id="settings" class="tab" style="display:none; padding: 20px;">
@@ -275,14 +464,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
       </header>
@@ -305,14 +515,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
 
@@ -330,14 +561,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
           <div class="sync-panel__stats" id="sync-stats"></div>
@@ -352,14 +604,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
         <div class="progress"><div class="progress__bar" id="sync-bar" style="width:0%"></div></div>
@@ -373,14 +646,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
       </section>
@@ -420,14 +714,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
           </article>
@@ -447,14 +762,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
               <div class="legend" aria-hidden="true">
@@ -468,14 +804,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
             </header>
@@ -490,14 +847,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
           </article>
@@ -515,14 +893,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
             </header>
@@ -540,14 +939,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
                 <div class="chart-empty" id="chart-games-empty" hidden>Нет данных</div>
@@ -559,14 +979,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
               <ol class="ranking" id="game-ranking" aria-label="Рейтинг игр по выручке"></ol>
@@ -578,14 +1019,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
           </article>
@@ -604,14 +1066,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
             <div class="card__tools">
@@ -631,14 +1114,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
               <div id="settings" class="tab" style="display:none; padding: 20px;">
@@ -649,14 +1153,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
           </header>
@@ -684,14 +1209,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
         </section>
@@ -711,14 +1257,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
           <button type="button" class="btn btn--ghost" id="wrapped-hide-btn" aria-pressed="false">
@@ -733,14 +1300,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
 
@@ -758,14 +1346,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
             <p class="wrapped__pre">Твой главный заработок за год</p>
@@ -780,14 +1389,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
 
@@ -841,14 +1471,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
               <p class="wcard__sub" data-wrap="success_sub">—</p>
@@ -869,14 +1520,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
 
@@ -894,14 +1566,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
           <div id="settings" class="tab" style="display:none; padding: 20px;">
@@ -912,14 +1605,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
       </section>
@@ -936,14 +1650,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
   </div>
@@ -966,14 +1701,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
       <div id="settings" class="tab" style="display:none; padding: 20px;">
@@ -984,14 +1740,35 @@
     </div> <!-- Закрытие div #analytics -->
     
     <script>
+        const { invoke } = window.__TAURI__.core;
+        const { listen } = window.__TAURI__.event;
+
+        async function saveKey() {
+            const key = document.getElementById('goldenKey').value;
+            localStorage.setItem('golden_key', key);
+            alert('Ключ сохранен!');
+        }
+
+        async function syncData() {
+            const key = localStorage.getItem('golden_key');
+            if (!key) return alert('Сначала введите ключ');
+            
+            listen('parse-progress', (event) => {
+                console.log(event.payload);
+            });
+
+            try {
+                const orders = await invoke('parse_orders', { key, mode: 'full', stopId: null });
+                localStorage.setItem('orders', JSON.stringify(orders));
+                alert('Синхронизация завершена!');
+            } catch (e) {
+                alert('Ошибка: ' + e);
+            }
+        }
+        
         function showTab(tabId) {
             document.querySelectorAll('.tab').forEach(t => t.style.display = 'none');
             document.getElementById(tabId).style.display = 'block';
-        }
-        async function saveKey() {
-            const key = document.getElementById('goldenKey').value;
-            // Здесь будем обращаться к Tauri Store
-            alert('Ключ сохранен: ' + key);
         }
     </script>
   </div>

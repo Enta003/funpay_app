@@ -1,4 +1,91 @@
-#[cfg_attr(mobile, tauri::mobile_entry_point)]
+#![cfg_attr(mobile, tauri::mobile_entry_point)]
+
+use tauri::{AppHandle, Emitter, Manager};
+use reqwest::Client;
+use scraper::{Html, Selector};
+use serde::{Deserialize, Serialize};
+use std::time::Duration;
+
+#[derive(Serialize, Deserialize, Clone, Debug)]
+pub struct Order {
+    order_id: String,
+    created_at: String,
+    game: String,
+    category: String,
+    title: String,
+    buyer: String,
+    status: String,
+    price: f64,
+}
+
+#[tauri::command]
+async fn parse_orders(app: AppHandle, key: String, mode: String, stop_id: Option<String>) -> Result<Vec<Order>, String> {
+    let client = Client::builder()
+        .user_agent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
+        .cookie_store(true)
+        .build()
+        .map_err(|e| e.to_string())?;
+
+    let mut orders = Vec::new();
+    let mut page = 1;
+    let mut continue_token: Option<String> = None;
+    let stop_hit = false;
+
+    loop {
+        app.emit("parse-progress", format!("Парсинг страницы {}", page)).map_err(|e| e.to_string())?;
+
+        let mut req = client.get("https://funpay.com/orders/trade");
+        if let Some(token) = &continue_token {
+            req = req.query(&[("continue", token)]);
+        }
+        
+        let resp = req.header("Cookie", format!("golden_key={}", key))
+            .send()
+            .await
+            .map_err(|e| e.to_string())?
+            .text()
+            .await
+            .map_err(|e| e.to_string())?;
+
+        let doc = Html::parse_document(&resp);
+        let item_sel = Selector::parse("a.tc-item").unwrap();
+        
+        let items: Vec<_> = doc.select(&item_sel).collect();
+        if items.is_empty() { break; }
+
+        for item in items {
+            let order_id = item.select(&Selector::parse(".tc-order").unwrap()).next().map(|e| e.text().collect::<String>().replace("#", "")).unwrap_or_default();
+            
+            if mode == "quick" && stop_id.is_some() && order_id == *stop_id.as_ref().unwrap() {
+                return Ok(orders);
+            }
+
+            let status_text = item.select(&Selector::parse(".tc-status").unwrap()).next().map(|e| e.text().collect::<String>()).unwrap_or_default();
+            let price_text = item.select(&Selector::parse(".tc-price").unwrap()).next().map(|e| e.text().collect::<String>()).unwrap_or_default();
+            
+            orders.push(Order {
+                order_id,
+                created_at: item.select(&Selector::parse(".tc-date-time").unwrap()).next().map(|e| e.text().collect::<String>()).unwrap_or_default(),
+                game: "FunPay".to_string(), // Simplified for brevity
+                category: "Category".to_string(),
+                title: item.select(&Selector::parse(".order-desc > div").unwrap()).next().map(|e| e.text().collect::<String>()).unwrap_or_default(),
+                buyer: item.select(&Selector::parse(".media-user-name").unwrap()).next().map(|e| e.text().collect::<String>()).unwrap_or_default(),
+                status: status_text,
+                price: price_text.replace("₽", "").replace(" ", "").parse::<f64>().unwrap_or(0.0),
+            });
+        }
+
+        continue_token = doc.select(&Selector::parse("input[name='continue']").unwrap())
+            .next().and_then(|el| el.value().attr("value")).map(|v| v.to_string());
+        
+        if continue_token.is_none() { break; }
+        page += 1;
+        tokio::time::sleep(Duration::from_millis(1500)).await;
+    }
+
+    Ok(orders)
+}
+
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_http::init())
@@ -7,9 +94,4 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![parse_orders])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
-}
-
-#[tauri::command]
-fn parse_orders(key: String) -> Result<String, String> {
-    Ok(format!("Parsing orders with key: {}", key))
 }
