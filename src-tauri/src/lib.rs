@@ -45,9 +45,9 @@ fn parse_date(date_str: &str) -> String {
 }
 
 fn parse_html_page(resp: &str) -> Vec<Order> {
-    let mut orders = Vec::new();
     let doc = Html::parse_document(resp);
     let item_sel = Selector::parse("a.tc-item").unwrap();
+    let mut orders = Vec::new();
     
     for item in doc.select(&item_sel) {
         let order_id = item.select(&Selector::parse(".tc-order").unwrap())
@@ -76,7 +76,7 @@ fn parse_html_page(resp: &str) -> Vec<Order> {
             order_id,
             created_at: parse_date(&date_text),
             game,
-            category: "Category".to_string(), // Keep simple for now
+            category: "Category".to_string(),
             title,
             buyer: item.select(&Selector::parse(".media-user-name").unwrap())
                 .next().map(|e| e.text().collect::<String>().trim().to_string()).unwrap_or_default(),
@@ -88,7 +88,7 @@ fn parse_html_page(resp: &str) -> Vec<Order> {
 }
 
 #[tauri::command]
-async fn parse_orders(app: AppHandle, key: String, mode: String, stop_id: Option<String>) -> Result<Vec<Order>, String> {
+async fn parse_orders(app: AppHandle, key: String, _mode: String, _stop_id: Option<String>) -> Result<Vec<Order>, String> {
     use std::collections::HashSet;
     use chrono::Datelike;
 
@@ -116,7 +116,14 @@ async fn parse_orders(app: AppHandle, key: String, mode: String, stop_id: Option
         }
         
         let resp = req.send().await.map_err(|e| e.to_string())?.text().await.map_err(|e| e.to_string())?;
-        let page_orders = parse_html_page(&resp);
+        
+        let (page_orders, next_token) = {
+            let doc = Html::parse_document(&resp);
+            let orders = parse_html_page(&resp);
+            let token = doc.select(&Selector::parse("input[name='continue']").unwrap())
+                .next().and_then(|el| el.value().attr("value")).map(|v| v.to_string());
+            (orders, token)
+        };
         
         let mut new_items_count = 0;
         for order in page_orders {
@@ -126,10 +133,6 @@ async fn parse_orders(app: AppHandle, key: String, mode: String, stop_id: Option
                 new_items_count += 1;
             }
         }
-
-        let doc = Html::parse_document(&resp);
-        let next_token = doc.select(&Selector::parse("input[name='continue']").unwrap())
-            .next().and_then(|el| el.value().attr("value")).map(|v| v.to_string());
             
         if new_items_count == 0 || next_token.is_none() || next_token == continue_token {
             break;

@@ -365,6 +365,30 @@
     loadAnalytics();
   }
 
+  /** Открытие FunPay в Tauri окне */
+  async function openInTauri(url) {
+    if (typeof window.__TAURI__ === 'undefined' || !window.__TAURI__.webviewWindow) {
+      window.open(url, '_blank');
+      return;
+    }
+    const label = 'funpay-' + Date.now();
+    try {
+      const win = new window.__TAURI__.webviewWindow.WebviewWindow(label, {
+        url,
+        title: 'FunPay',
+        width: 1200,
+        height: 800
+      });
+      win.once('tauri://error', (e) => {
+        console.error("WebviewWindow error:", e);
+        if (window.__TAURI__.opener) window.__TAURI__.opener.openUrl(url);
+      });
+    } catch (err) {
+      console.error("WebviewWindow creation failed:", err);
+      if (window.__TAURI__.opener) window.__TAURI__.opener.openUrl(url);
+    }
+  }
+
   // ------------------------------------------------------------------------ //
   //  Вкладки
   // ------------------------------------------------------------------------ //
