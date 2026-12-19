@@ -36,6 +36,7 @@
     border-radius: 6px;
     cursor: pointer;
     font-size: 14px;
+    transition: background .18s;
 }
 .nav-btn:hover { background: #3d424e; }
 .nav-btn.active { background: #3B82F6; }

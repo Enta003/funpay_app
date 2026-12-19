@@ -904,17 +904,18 @@
   // ------------------------------------------------------------------------ //
   const syncUI = {
     panel: $("#sync-panel"), bar: $("#sync-bar"), title: $("#sync-title"), stats: $("#sync-stats"),
-    log: $("#sync-log"), spinner: $("#sync-spinner"), mini: $("#sync-mini"), miniBar: $("#sync-mini-bar"),
-    miniText: $("#sync-mini-text"), btn: $("#sync-btn"), btnText: $("#sync-btn-text"),
+    log: $("#sync-log"), spinner: $("#sync-spinner"), btn: $("#sync-btn"), btnText: $("#sync-btn-text"),
+    mini: $("#sync-mini"), miniBar: $("#sync-mini-bar"), miniText: $("#sync-mini-text")
   };
-
   function setSyncBusy(busy) {
     state.syncing = busy;
-    syncUI.btn.disabled = busy;
-    syncUI.btnText.textContent = busy ? "Синхронизация…" : "Синхронизировать";
-    syncUI.mini.hidden = !busy;
-    if (busy) syncUI.miniBar.classList.add("progress__bar--indeterminate");
-    else syncUI.miniBar.classList.remove("progress__bar--indeterminate");
+    if (syncUI.btn) syncUI.btn.disabled = busy;
+    if (syncUI.btnText) syncUI.btnText.textContent = busy ? "Синхронизация…" : "Синхронизировать";
+    if (syncUI.mini) syncUI.mini.hidden = !busy;
+    if (syncUI.miniBar) {
+      if (busy) syncUI.miniBar.classList.add("progress__bar--indeterminate");
+      else syncUI.miniBar.classList.remove("progress__bar--indeterminate");
+    }
   }
 
   function showSyncPanel(show) {
@@ -1047,8 +1048,15 @@
         $$(".nav-btn").forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         const viewId = btn.dataset.view;
-        $$(".main").forEach(v => v.hidden = true);
-        $(`#${viewId}`).hidden = false;
+        $$(".main").forEach(v => {
+            v.hidden = true;
+            v.style.display = "none";
+        });
+        const target = $(`#${viewId}`);
+        if (target) {
+            target.hidden = false;
+            target.style.display = "flex";
+        }
     }));
 
     // Синхронизация
@@ -1113,6 +1121,14 @@
       } catch (err) { /* ignore */ }
     }
   }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initTelegram();
+    bindEvents();
+    bindTabButtons();
+    if (!localStorage.getItem("golden_key")) setDemo(true);
+    else loadAnalytics();
+  });
 
   // Глобальный перехват ошибок
   window.onerror = function(message, source, lineno, colno, error) {
