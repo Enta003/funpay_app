@@ -1,0 +1,12 @@
+C:\Projects\funpay_app\src-tauri\target\debug\build\cookie/4510c06734d8ef1a\out\cookie-4510c06734d8ef1a.d: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\lib.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\builder.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\parse.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\jar.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\delta.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\same_site.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\expiration.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\prefix.rs
+
+C:\Projects\funpay_app\src-tauri\target\debug\build\cookie/4510c06734d8ef1a\out\libcookie-4510c06734d8ef1a.rmeta: C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\lib.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\builder.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\parse.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\jar.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\delta.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\same_site.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\expiration.rs C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\prefix.rs
+
+C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\lib.rs:
+C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\builder.rs:
+C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\parse.rs:
+C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\jar.rs:
+C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\delta.rs:
+C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\same_site.rs:
+C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\expiration.rs:
+C:\Users\Admin\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\cookie-0.18.4\src\prefix.rs:

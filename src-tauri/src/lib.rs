@@ -1,6 +1,6 @@
 #![cfg_attr(mobile, tauri::mobile_entry_point)]
 
-use tauri::{AppHandle, Emitter, Manager};
+use tauri::{AppHandle, Emitter};
 use reqwest::Client;
 use scraper::{Html, Selector};
 use serde::{Deserialize, Serialize};
@@ -18,6 +18,37 @@ pub struct Order {
     price: f64,
 }
 
+fn parse_html_page(resp: &str) -> Vec<Order> {
+    let mut orders = Vec::new();
+    let doc = Html::parse_document(resp);
+    let item_sel = Selector::parse("a.tc-item").unwrap();
+    
+    for item in doc.select(&item_sel) {
+        let order_id = item.select(&Selector::parse(".tc-order").unwrap())
+            .next().map(|e| e.text().collect::<String>().replace("#", "")).unwrap_or_default();
+        
+        let status_text = item.select(&Selector::parse(".tc-status").unwrap())
+            .next().map(|e| e.text().collect::<String>()).unwrap_or_default();
+        let price_text = item.select(&Selector::parse(".tc-price").unwrap())
+            .next().map(|e| e.text().collect::<String>()).unwrap_or_default();
+        
+        orders.push(Order {
+            order_id,
+            created_at: item.select(&Selector::parse(".tc-date-time").unwrap())
+                .next().map(|e| e.text().collect::<String>()).unwrap_or_default(),
+            game: "FunPay".to_string(),
+            category: "Category".to_string(),
+            title: item.select(&Selector::parse(".order-desc > div").unwrap())
+                .next().map(|e| e.text().collect::<String>()).unwrap_or_default(),
+            buyer: item.select(&Selector::parse(".media-user-name").unwrap())
+                .next().map(|e| e.text().collect::<String>()).unwrap_or_default(),
+            status: status_text,
+            price: price_text.replace("₽", "").replace(" ", "").parse::<f64>().unwrap_or(0.0),
+        });
+    }
+    orders
+}
+
 #[tauri::command]
 async fn parse_orders(app: AppHandle, key: String, mode: String, stop_id: Option<String>) -> Result<Vec<Order>, String> {
     let client = Client::builder()
@@ -29,7 +60,6 @@ async fn parse_orders(app: AppHandle, key: String, mode: String, stop_id: Option
     let mut orders = Vec::new();
     let mut page = 1;
     let mut continue_token: Option<String> = None;
-    let stop_hit = false;
 
     loop {
         app.emit("parse-progress", format!("Парсинг страницы {}", page)).map_err(|e| e.to_string())?;
@@ -47,36 +77,24 @@ async fn parse_orders(app: AppHandle, key: String, mode: String, stop_id: Option
             .await
             .map_err(|e| e.to_string())?;
 
-        let doc = Html::parse_document(&resp);
-        let item_sel = Selector::parse("a.tc-item").unwrap();
-        
-        let items: Vec<_> = doc.select(&item_sel).collect();
-        if items.is_empty() { break; }
+        let page_orders = parse_html_page(&resp);
+        if page_orders.is_empty() { break; }
 
-        for item in items {
-            let order_id = item.select(&Selector::parse(".tc-order").unwrap()).next().map(|e| e.text().collect::<String>().replace("#", "")).unwrap_or_default();
-            
-            if mode == "quick" && stop_id.is_some() && order_id == *stop_id.as_ref().unwrap() {
+        for order in page_orders {
+            if mode == "quick" && stop_id.is_some() && order.order_id == *stop_id.as_ref().unwrap() {
                 return Ok(orders);
             }
-
-            let status_text = item.select(&Selector::parse(".tc-status").unwrap()).next().map(|e| e.text().collect::<String>()).unwrap_or_default();
-            let price_text = item.select(&Selector::parse(".tc-price").unwrap()).next().map(|e| e.text().collect::<String>()).unwrap_or_default();
-            
-            orders.push(Order {
-                order_id,
-                created_at: item.select(&Selector::parse(".tc-date-time").unwrap()).next().map(|e| e.text().collect::<String>()).unwrap_or_default(),
-                game: "FunPay".to_string(), // Simplified for brevity
-                category: "Category".to_string(),
-                title: item.select(&Selector::parse(".order-desc > div").unwrap()).next().map(|e| e.text().collect::<String>()).unwrap_or_default(),
-                buyer: item.select(&Selector::parse(".media-user-name").unwrap()).next().map(|e| e.text().collect::<String>()).unwrap_or_default(),
-                status: status_text,
-                price: price_text.replace("₽", "").replace(" ", "").parse::<f64>().unwrap_or(0.0),
-            });
+            orders.push(order);
         }
 
-        continue_token = doc.select(&Selector::parse("input[name='continue']").unwrap())
-            .next().and_then(|el| el.value().attr("value")).map(|v| v.to_string());
+        // Parse token in a separate scope so the doc object dies
+        let token = {
+            let doc = Html::parse_document(&resp);
+            doc.select(&Selector::parse("input[name='continue']").unwrap())
+                .next().and_then(|el| el.value().attr("value")).map(|v| v.to_string())
+        };
+        
+        continue_token = token;
         
         if continue_token.is_none() { break; }
         page += 1;
@@ -86,6 +104,7 @@ async fn parse_orders(app: AppHandle, key: String, mode: String, stop_id: Option
     Ok(orders)
 }
 
+#[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_http::init())
