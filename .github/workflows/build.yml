@@ -43,7 +43,9 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+          rm -rf node_modules
           npm install
+          chmod -R +x node_modules/.bin
       - name: Setup Android SDK
         run: |
           SDKMANAGER=$(find "$ANDROID_HOME/cmdline-tools" -name sdkmanager | head -n 1)
@@ -51,8 +53,8 @@ jobs:
           "$SDKMANAGER" "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;26.3.11579264"
       - name: Build Android
         run: |
-          npx tauri android init --ci
-          npx tauri android build --apk
+          ./node_modules/.bin/tauri android init --ci
+          ./node_modules/.bin/tauri android build --apk
       - name: Upload Android Artifacts
         uses: actions/upload-artifact@v4
         with:
