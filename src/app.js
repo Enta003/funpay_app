@@ -1155,9 +1155,6 @@
     bindTabButtons();
     loadAnalytics();
   });
-    Chart.defaults.font.size = 12;
-    Chart.defaults.color = "#8E98AD";
-  }
 
   async function boot() {
     // Включение демо-режима по умолчанию при отсутствии сохраненных заказов
