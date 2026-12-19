@@ -1126,7 +1126,10 @@
     if (!localStorage.getItem('orders')) {
         console.log("No orders found, enabling Demo Mode");
         state.demo = true;
+        // Авто-отрисовка демо-данных
+        renderAllSafe();
     }
+
 
     const navBtns = document.querySelectorAll('.nav-btn');
     navBtns.forEach(btn => {
@@ -1134,8 +1137,12 @@
             navBtns.forEach(b => b.classList.remove('active'));
             btn.classList.add('active');
             
-            const tab = btn.dataset.tab;
-            console.log('Switching to', tab);
+            const viewId = btn.dataset.view;
+            ['view-analytics', 'view-market', 'view-settings'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.style.display = (id === viewId) ? 'block' : 'none';
+            });
+
         });
     });
 
