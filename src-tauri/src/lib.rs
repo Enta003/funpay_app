@@ -1,5 +1,3 @@
-#![cfg_attr(mobile, tauri::mobile_entry_point)]
-
 use tauri::{AppHandle, Emitter};
 use reqwest::Client;
 use scraper::{Html, Selector};
