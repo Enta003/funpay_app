@@ -4,13 +4,6 @@
 (() => {
   "use strict";
 
-  window.openInTauri = openInTauri;
-  $("#market-open-btn").addEventListener("click", () => openInTauri("https://funpay.com"));
-  $("#market-refresh-btn").addEventListener("click", () => {
-    // Просто перезагружаем окно FunPay или переоткрываем
-    openInTauri("https://funpay.com/orders/trade");
-  });
-
   // ------------------------------------------------------------------------ //
   //  Константы и утилиты
   // ------------------------------------------------------------------------ //
@@ -1180,6 +1173,11 @@
     syncUI.btn.addEventListener("click", () => startSync("quick"));
     syncMenuBtn.addEventListener("click", (e) => { e.stopPropagation(); syncMenu.hidden ? openMenu() : closeMenu(); });
     $$(".menu__item", syncMenu).forEach((item) => item.addEventListener("click", () => startSync(item.dataset.mode)));
+    
+    // Маркет
+    window.openInTauri = openInTauri;
+    $("#market-open-btn").addEventListener("click", () => openInTauri("https://funpay.com"));
+    $("#market-refresh-btn").addEventListener("click", () => openInTauri("https://funpay.com/orders/trade"));
     document.addEventListener("click", (e) => { if (!syncMenu.hidden && !e.target.closest("#sync")) closeMenu(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
     $("#sync-close").addEventListener("click", () => { if (!state.syncing) showSyncPanel(false); else showSyncPanel(false); });
