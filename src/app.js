@@ -252,26 +252,35 @@
     const by_month = {};
     const by_game = {};
     const top_lots = [];
+    
+    const closedOrders = orders.filter(o => o.status === 'closed');
+    const totalClosed = closedOrders.length;
 
     orders.forEach(o => {
       const price = o.price || 0;
-      summary.total_revenue += price;
-      if (o.status === "Completed") summary.completed_orders++;
-      else summary.active_orders++;
+      if (o.status === 'closed') {
+        summary.total_revenue += price;
+        summary.completed_orders++;
+        
+        const month = o.created_at.slice(0, 7);
+        if (!by_month[month]) by_month[month] = { month, revenue: 0, orders: 0 };
+        by_month[month].revenue += price;
+        by_month[month].orders++;
 
-      const month = o.created_at.slice(0, 7);
-      if (!by_month[month]) by_month[month] = { month, revenue: 0, orders: 0 };
-      by_month[month].revenue += price;
-      by_month[month].orders++;
-
-      if (!by_game[o.game]) by_game[o.game] = { game: o.game, revenue: 0, sales: 0 };
-      by_game[o.game].revenue += price;
-      by_game[o.game].sales++;
-      
-      top_lots.push({ title: o.title, game: o.game, category: o.category, revenue: price, sales: 1 });
+        if (!by_game[o.game]) by_game[o.game] = { game: o.game, revenue: 0, sales: 0 };
+        by_game[o.game].revenue += price;
+        by_game[o.game].sales++;
+        
+        top_lots.push({ title: o.title, game: o.game, category: o.category, revenue: price, sales: 1 });
+      } else if (o.status === 'open') {
+        summary.active_orders++;
+      } else if (o.status === 'refunded') {
+        summary.refunded_orders++;
+      }
     });
 
-    summary.avg_check = summary.total_orders > 0 ? summary.total_revenue / summary.total_orders : 0;
+    summary.avg_check = totalClosed > 0 ? summary.total_revenue / totalClosed : 0;
+    summary.refund_rate = orders.length > 0 ? (summary.refunded_orders / orders.length) * 100 : 0;
     
     return {
       summary,

@@ -16,6 +16,34 @@ pub struct Order {
     price: f64,
 }
 
+fn parse_date(date_str: &str) -> String {
+    let months = [
+        ("января", "01"), ("февраля", "02"), ("марта", "03"), ("апреля", "04"),
+        ("мая", "05"), ("июня", "06"), ("июля", "07"), ("августа", "08"),
+        ("сентября", "09"), ("октября", "10"), ("ноября", "11"), ("декабря", "12")
+    ];
+    let now = chrono::Local::now();
+    let lower = date_str.to_lowercase();
+    
+    if lower.contains("сегодня") {
+        return now.format("%Y-%m-%d").to_string();
+    } else if lower.contains("вчера") {
+        return (now - chrono::Duration::days(1)).format("%Y-%m-%d").to_string();
+    }
+
+    for (name, num) in months {
+        if lower.contains(name) {
+            let parts: Vec<&str> = lower.split_whitespace().collect();
+            if parts.len() >= 2 {
+                let day = parts[0].parse::<u32>().unwrap_or(1);
+                let year = if parts.len() > 2 { parts[2].parse::<i32>().unwrap_or(now.year()) } else { now.year() };
+                return format!("{}-{:02}-{:02}", year, num, day);
+            }
+        }
+    }
+    now.format("%Y-%m-%d").to_string()
+}
+
 fn parse_html_page(resp: &str) -> Vec<Order> {
     let mut orders = Vec::new();
     let doc = Html::parse_document(resp);
@@ -23,25 +51,37 @@ fn parse_html_page(resp: &str) -> Vec<Order> {
     
     for item in doc.select(&item_sel) {
         let order_id = item.select(&Selector::parse(".tc-order").unwrap())
-            .next().map(|e| e.text().collect::<String>().replace("#", "")).unwrap_or_default();
+            .next().map(|e| e.text().collect::<String>().trim().to_string()).unwrap_or_default();
         
+        let status_class = item.value().attr("class").unwrap_or("");
         let status_text = item.select(&Selector::parse(".tc-status").unwrap())
-            .next().map(|e| e.text().collect::<String>()).unwrap_or_default();
+            .next().map(|e| e.text().collect::<String>().trim().to_lowercase()).unwrap_or_default();
+        
+        let normalized_status = if status_class.contains("warning") { "open" }
+            else if status_class.contains("danger") || status_text.contains("возврат") { "refunded" }
+            else { "closed" };
+            
         let price_text = item.select(&Selector::parse(".tc-price").unwrap())
             .next().map(|e| e.text().collect::<String>()).unwrap_or_default();
         
+        let date_text = item.select(&Selector::parse(".tc-date-time, .tc-date").unwrap())
+            .next().map(|e| e.text().collect::<String>()).unwrap_or_default();
+            
+        let desc_block = item.select(&Selector::parse(".tc-desc").unwrap()).next();
+        let game = desc_block.as_ref().and_then(|e| e.select(&Selector::parse(".text-muted").unwrap()).next())
+            .map(|e| e.text().collect::<String>().trim().to_string()).unwrap_or("FunPay".to_string());
+        let title = desc_block.as_ref().map(|e| e.text().collect::<String>().replace(&game, "").trim().to_string()).unwrap_or_default();
+
         orders.push(Order {
             order_id,
-            created_at: item.select(&Selector::parse(".tc-date-time").unwrap())
-                .next().map(|e| e.text().collect::<String>()).unwrap_or_default(),
-            game: "FunPay".to_string(),
-            category: "Category".to_string(),
-            title: item.select(&Selector::parse(".order-desc > div").unwrap())
-                .next().map(|e| e.text().collect::<String>()).unwrap_or_default(),
+            created_at: parse_date(&date_text),
+            game,
+            category: "Category".to_string(), // Keep simple for now
+            title,
             buyer: item.select(&Selector::parse(".media-user-name").unwrap())
-                .next().map(|e| e.text().collect::<String>()).unwrap_or_default(),
-            status: status_text,
-            price: price_text.replace("₽", "").replace(" ", "").parse::<f64>().unwrap_or(0.0),
+                .next().map(|e| e.text().collect::<String>().trim().to_string()).unwrap_or_default(),
+            status: normalized_status.to_string(),
+            price: price_text.replace("₽", "").replace(" ", "").replace(",", ".").parse::<f64>().unwrap_or(0.0),
         });
     }
     orders
@@ -49,6 +89,9 @@ fn parse_html_page(resp: &str) -> Vec<Order> {
 
 #[tauri::command]
 async fn parse_orders(app: AppHandle, key: String, mode: String, stop_id: Option<String>) -> Result<Vec<Order>, String> {
+    use std::collections::HashSet;
+    use chrono::Datelike;
+
     let client = Client::builder()
         .user_agent("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
         .cookie_store(true)
@@ -56,58 +99,45 @@ async fn parse_orders(app: AppHandle, key: String, mode: String, stop_id: Option
         .map_err(|e| e.to_string())?;
 
     let mut orders = Vec::new();
-    let mut page = 1;
+    let mut seen_ids = HashSet::new();
     let mut continue_token: Option<String> = None;
+    let mut page = 1;
 
     loop {
         app.emit("parse-progress", format!("Парсинг страницы {}", page)).map_err(|e| e.to_string())?;
 
-        // Защита от бесконечного цикла
-        if page > 50 { break; }
+        let mut req = client.post("https://funpay.com/orders/trade")
+            .header("Cookie", format!("golden_key={}", key))
+            .header("X-Requested-With", "XMLHttpRequest")
+            .header("Content-Type", "application/x-www-form-urlencoded");
 
-        let mut req = client.get("https://funpay.com/orders/trade");
         if let Some(token) = &continue_token {
-            req = req.query(&[("continue", token)]);
+            req = req.body(format!("continue={}", token));
         }
         
-        let resp = req.header("Cookie", format!("golden_key={}", key))
-            .send()
-            .await
-            .map_err(|e| e.to_string())?
-            .text()
-            .await
-            .map_err(|e| e.to_string())?;
-
+        let resp = req.send().await.map_err(|e| e.to_string())?.text().await.map_err(|e| e.to_string())?;
         let page_orders = parse_html_page(&resp);
-        if page_orders.is_empty() { break; }
-
-        // Проверка на дублирование (остановка, если все заказы уже были)
-        let mut new_found = false;
+        
+        let mut new_items_count = 0;
         for order in page_orders {
-            if mode == "quick" && stop_id.is_some() && order.order_id == *stop_id.as_ref().unwrap() {
-                return Ok(orders);
-            }
-            if !orders.iter().any(|o| o.order_id == order.order_id) {
+            if !seen_ids.contains(&order.order_id) {
+                seen_ids.insert(order.order_id.clone());
                 orders.push(order);
-                new_found = true;
+                new_items_count += 1;
             }
         }
-        if !new_found { break; }
 
-        // Parse token in a separate scope so the doc object dies
-        let token = {
-            let doc = Html::parse_document(&resp);
-            doc.select(&Selector::parse("input[name='continue']").unwrap())
-                .next().and_then(|el| el.value().attr("value")).map(|v| v.to_string())
-        };
+        let doc = Html::parse_document(&resp);
+        let next_token = doc.select(&Selector::parse("input[name='continue']").unwrap())
+            .next().and_then(|el| el.value().attr("value")).map(|v| v.to_string());
+            
+        if new_items_count == 0 || next_token.is_none() || next_token == continue_token {
+            break;
+        }
         
-        // Остановка, если токен не изменился или исчез
-        if token.is_none() || token == continue_token { break; }
-        
-        continue_token = token;
-        
+        continue_token = next_token;
         page += 1;
-        tokio::time::sleep(Duration::from_millis(1500)).await;
+        tokio::time::sleep(Duration::from_millis(800)).await;
     }
 
     Ok(orders)
