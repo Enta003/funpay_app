@@ -1042,8 +1042,14 @@
     $$("#mode-switch .segmented__btn").forEach((btn) => btn.addEventListener("click", () => setDemo(btn.dataset.demo === "true")));
     $$("#period-switch .segmented__btn").forEach((btn) => btn.addEventListener("click", () => setPeriod(btn.dataset.period)));
 
-    // Вкладки (сайдбар + верхний таб-бар Telegram + мобильный таб-бар)
-    bindTabButtons();
+    // Переключение вкладок
+    $$(".nav-btn").forEach((btn) => btn.addEventListener("click", () => {
+        $$(".nav-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const viewId = btn.dataset.view;
+        $$(".main").forEach(v => v.hidden = true);
+        $(`#${viewId}`).hidden = false;
+    }));
 
     // Синхронизация
     syncUI.btn.addEventListener("click", () => startSync("quick"));
@@ -1075,6 +1081,12 @@
 
     // Wrapped
     $("#wrapped-year").addEventListener("change", (e) => { state.year = e.target.value; renderWrapped(); });
+    // Настройки
+    $("#settings-save").addEventListener("click", () => {
+        const key = $("#settings-key").value;
+        localStorage.setItem("golden_key", key);
+        toast("Ключ сохранён", "ok");
+    });
     $("#wrapped-hide-btn").addEventListener("click", () => {
       state.hideSums = !state.hideSums;
       haptic("light");
@@ -1102,21 +1114,27 @@
     }
   }
 
+  // Глобальный перехват ошибок
+  window.onerror = function(message, source, lineno, colno, error) {
+    console.error("Global Error:", message, error);
+    toast(`Ошибка: ${message}`, "error", 8000);
+  };
+  window.addEventListener("unhandledrejection", (event) => {
+    console.error("Unhandled Rejection:", event.reason);
+    toast(`Ошибка (Promise): ${event.reason}`, "error", 8000);
+  });
+
   // ------------------------------------------------------------------------ //
   //  Инициализация
   // ------------------------------------------------------------------------ //
-  function initFromUrl() {
-    const params = new URLSearchParams(location.search);
-    const demoParam = (params.get("demo") || "").toLowerCase();
-    state.demo = demoParam === "true" || demoParam === "1" || demoParam === "yes";
-    const periodParam = params.get("period");
-    state.period = periodParam && PERIODS[periodParam] ? periodParam : "all";
-    state.tab = location.hash === "#wrapped" ? "wrapped" : "dashboard";
-  }
-
-  function initChartDefaults() {
-    if (typeof Chart === "undefined") return;
-    Chart.defaults.font.family = getComputedStyle(document.body).fontFamily || "Inter, sans-serif";
+  document.addEventListener("DOMContentLoaded", () => {
+    initTelegram();
+    initFromUrl();
+    initChartDefaults();
+    bindEvents();
+    bindTabButtons();
+    loadAnalytics();
+  });
     Chart.defaults.font.size = 12;
     Chart.defaults.color = "#8E98AD";
   }
