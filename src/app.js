@@ -1128,7 +1128,19 @@
         state.demo = true;
     }
 
+    const navBtns = document.querySelectorAll('.nav-btn');
+    navBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            navBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            const tab = btn.dataset.tab;
+            console.log('Switching to', tab);
+        });
+    });
+
     initTelegram();
+
     initFromUrl();
     syncModeButtons();
     syncPeriodButtons();
