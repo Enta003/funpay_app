@@ -68,17 +68,20 @@ fn parse_html_page(resp: &str) -> Vec<Order> {
         let date_text = item.select(&Selector::parse(".tc-date-time, .tc-date").unwrap())
             .next().map(|e| e.text().collect::<String>()).unwrap_or_default();
             
-        let desc_block = item.select(&Selector::parse(".tc-desc").unwrap()).next();
-        let game = desc_block.as_ref().and_then(|e| e.select(&Selector::parse(".text-muted").unwrap()).next())
-            .map(|e| e.text().collect::<String>().trim().to_string()).unwrap_or("FunPay".to_string());
-        let title = desc_block.as_ref().map(|e| e.text().collect::<String>().replace(&game, "").trim().to_string()).unwrap_or_default();
+        let desc = desc_block.as_ref().map(|e| e.text().collect::<String>()).unwrap_or_default();
+        let game = if let Some(idx) = desc.find(',') {
+            let parts: Vec<&str> = desc.splitn(2, ',').collect();
+            (parts[0].trim().to_string(), parts[1].trim().to_string())
+        } else {
+            (desc.trim().to_string(), desc.trim().to_string())
+        };
 
         orders.push(Order {
             order_id,
             created_at: parse_date(&date_text),
-            game,
-            category: "Category".to_string(),
-            title,
+            game: game.0,
+            category: game.1,
+            title: desc.replace(&format!("{},", game.0), "").trim().to_string(),
             buyer: item.select(&Selector::parse(".media-user-name").unwrap())
                 .next().map(|e| e.text().collect::<String>().trim().to_string()).unwrap_or_default(),
             status: normalized_status.to_string(),
@@ -106,13 +109,29 @@ async fn parse_orders(app: AppHandle, key: String, _mode: String, _stop_id: Opti
     loop {
         app.emit("parse-progress", format!("Парсинг страницы {}", page)).map_err(|e| e.to_string())?;
 
-        let mut req = client.post("https://funpay.com/orders/trade")
-            .header("Cookie", format!("golden_key={}", key))
-            .header("X-Requested-With", "XMLHttpRequest")
-            .header("Content-Type", "application/x-www-form-urlencoded");
+        let mut req = if continue_token.is_none() {
+            client.get("https://funpay.com/orders/trade")
+        } else {
+            client.post("https://funpay.com/orders/trade")
+                .header("X-Requested-With", "XMLHttpRequest")
+                .header("Content-Type", "application/x-www-form-urlencoded")
+        }
+        .header("Cookie", format!("golden_key={}", key));
 
         if let Some(token) = &continue_token {
-            req = req.body(format!("continue={}", token));
+            let body = if token.starts_with('/') {
+                // Если токен похож на путь, делаем GET
+                String::new()
+            } else {
+                format!("continue={}", token)
+            };
+            
+            if body.is_empty() {
+                req = client.get(format!("https://funpay.com{}", token))
+                    .header("Cookie", format!("golden_key={}", key));
+            } else {
+                req = req.body(body);
+            }
         }
         
         let resp = req.send().await.map_err(|e| e.to_string())?.text().await.map_err(|e| e.to_string())?;
@@ -121,7 +140,10 @@ async fn parse_orders(app: AppHandle, key: String, _mode: String, _stop_id: Opti
             let doc = Html::parse_document(&resp);
             let orders = parse_html_page(&resp);
             let token = doc.select(&Selector::parse("input[name='continue']").unwrap())
-                .next().and_then(|el| el.value().attr("value")).map(|v| v.to_string());
+                .next().and_then(|el| el.value().attr("value"))
+                .filter(|v| !v.is_empty())
+                .map(|v| v.to_string())
+                .or_else(|| orders.last().map(|o| o.order_id.trim_start_matches('#').to_string()));
             (orders, token)
         };
         
