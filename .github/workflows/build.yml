@@ -20,7 +20,7 @@ jobs:
       - name: Upload Windows Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: windows-app
+          name: funpay-app-windows-exe
           path: src-tauri/target/release/bundle/
 
   build-android:
@@ -55,8 +55,15 @@ jobs:
         run: |
           ./node_modules/.bin/tauri android init --ci
           ./node_modules/.bin/tauri android build --apk --target aarch64
+      - name: Sign and Rename APK
+        run: |
+          APK_PATH=$(find src-tauri/gen/android/app/build/outputs/apk -name "*.apk" | head -n 1)
+          echo "Found APK: $APK_PATH"
+          keytool -genkey -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+          $ANDROID_HOME/build-tools/34.0.0/apksigner sign --ks debug.keystore --ks-pass pass:android --key-pass pass:android "$APK_PATH"
+          cp "$APK_PATH" funpay-app-android.apk
       - name: Upload Android Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: android-app
-          path: src-tauri/gen/android/app/build/outputs/apk/debug/app-debug.apk
+          name: funpay-app-android-apk
+          path: funpay-app-android.apk
