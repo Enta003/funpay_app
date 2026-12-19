@@ -62,6 +62,9 @@ async fn parse_orders(app: AppHandle, key: String, mode: String, stop_id: Option
     loop {
         app.emit("parse-progress", format!("Парсинг страницы {}", page)).map_err(|e| e.to_string())?;
 
+        // Защита от бесконечного цикла
+        if page > 50 { break; }
+
         let mut req = client.get("https://funpay.com/orders/trade");
         if let Some(token) = &continue_token {
             req = req.query(&[("continue", token)]);
@@ -78,12 +81,18 @@ async fn parse_orders(app: AppHandle, key: String, mode: String, stop_id: Option
         let page_orders = parse_html_page(&resp);
         if page_orders.is_empty() { break; }
 
+        // Проверка на дублирование (остановка, если все заказы уже были)
+        let mut new_found = false;
         for order in page_orders {
             if mode == "quick" && stop_id.is_some() && order.order_id == *stop_id.as_ref().unwrap() {
                 return Ok(orders);
             }
-            orders.push(order);
+            if !orders.iter().any(|o| o.order_id == order.order_id) {
+                orders.push(order);
+                new_found = true;
+            }
         }
+        if !new_found { break; }
 
         // Parse token in a separate scope so the doc object dies
         let token = {
@@ -92,9 +101,11 @@ async fn parse_orders(app: AppHandle, key: String, mode: String, stop_id: Option
                 .next().and_then(|el| el.value().attr("value")).map(|v| v.to_string())
         };
         
+        // Остановка, если токен не изменился или исчез
+        if token.is_none() || token == continue_token { break; }
+        
         continue_token = token;
         
-        if continue_token.is_none() { break; }
         page += 1;
         tokio::time::sleep(Duration::from_millis(1500)).await;
     }
