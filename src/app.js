@@ -1148,12 +1148,17 @@
   //  Инициализация
   // ------------------------------------------------------------------------ //
   document.addEventListener("DOMContentLoaded", () => {
-    initTelegram();
-    initFromUrl();
-    initChartDefaults();
-    bindEvents();
-    bindTabButtons();
-    loadAnalytics();
+    if (typeof initTelegram === 'function') initTelegram();
+    if (typeof initChartDefaults === 'function') initChartDefaults();
+    if (typeof bindEvents === 'function') bindEvents();
+    if (typeof bindTabButtons === 'function') bindTabButtons();
+    
+    if (!localStorage.getItem('orders')) {
+        state.demo = true;
+        if (typeof loadAnalytics === 'function') loadAnalytics();
+    } else {
+        if (typeof loadAnalytics === 'function') loadAnalytics();
+    }
   });
 
   async function boot() {
